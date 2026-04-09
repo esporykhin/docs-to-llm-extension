@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docs to LLM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="sidepanel">
+    <main class="sidepanel-shell">
+      <section class="sidepanel-hero">
+        <div>
+          <p class="eyebrow">Docs to LLM</p>
+          <h1>Clean docs for LLMs</h1>
+          <p class="subtle">Extract the current page, convert it into structured Markdown, translate it, then copy or download the result.</p>
+        </div>
+        <button id="openOptionsButton" class="secondary compact-button" type="button">Settings</button>
+      </section>
+
+      <section class="panel sidepanel-controls">
+        <div class="field-grid">
+          <label class="field">
+            <span>Target language</span>
+            <select id="targetLanguage">
+              <option value="ru">Russian</option>
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="de">German</option>
+              <option value="fr">French</option>
+              <option value="none">Keep original</option>
+            </select>
+          </label>
+
+          <label class="checkbox">
+            <input type="checkbox" id="includeSourceUrl" />
+            <span>Include source URL and metadata</span>
+          </label>
+        </div>
+
+        <div class="toolbar">
+          <button id="convertButton" class="primary action-button" type="button">Convert current page</button>
+          <button id="addButton" class="ghost action-button" type="button" disabled>Add to collection</button>
+        </div>
+
+        <div class="toolbar">
+          <button id="copyButton" class="ghost action-button" type="button" disabled>Copy current</button>
+          <button id="downloadButton" class="ghost action-button" type="button" disabled>Download current</button>
+          <button id="copyCollectionButton" class="ghost action-button" type="button" disabled>Copy collection</button>
+          <button id="downloadCollectionButton" class="ghost action-button" type="button" disabled>Download collection</button>
+        </div>
+
+        <div id="progressCard" class="progress-card hidden" aria-live="polite">
+          <div class="progress-header">
+            <strong id="progressStage">Preparing</strong>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <p id="progressHint" class="progress-hint">Preparing the active tab.</p>
+        </div>
+
+        <p id="status" class="status">Open a documentation page and run conversion.</p>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="result-header">
+          <div>
+            <p class="result-kicker">Result</p>
+            <h2 id="resultTitle">Preview</h2>
+          </div>
+          <span id="resultMeta" class="meta-pill">No result yet</span>
+        </div>
+
+        <div class="view-switcher" role="tablist" aria-label="Preview mode">
+          <button id="showCurrentButton" class="tab-button is-active" type="button">Current page</button>
+          <button id="showCollectionButton" class="tab-button" type="button">Whole collection</button>
+        </div>
+
+        <div class="workspace-grid">
+          <aside class="collection-panel">
+            <div class="collection-header">
+              <div>
+                <p class="result-kicker">Saved pages</p>
+                <h3 id="collectionTitle">Collection</h3>
+              </div>
+              <button id="clearCollectionButton" class="secondary compact-button" type="button" disabled>Clear all</button>
+            </div>
+
+            <div id="collectionEmpty" class="collection-empty">
+              Convert a page and add it to the collection to build a multi-page doc pack.
+            </div>
+
+            <div id="collectionList" class="collection-list"></div>
+          </aside>
+
+          <pre id="preview" class="preview preview-large">Your converted Markdown will appear here.</pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="sidepanel.js" type="module"></script>
+  </body>
+</html>
